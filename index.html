@@ -3,234 +3,301 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oswa Fatima | Cybersecurity Student</title>
-<meta name="description" content="Cybersecurity student focused on web application security and an aspiring penetration tester. Security tools, lab work, and technical skills.">
+<title>Oswa Fatima | Cybersecurity Student | Web Application Security</title>
+<meta name="description" content="Oswa Fatima is a cybersecurity student focused on web application security and an aspiring penetration tester. Security tools, lab work, and technical skills.">
+<meta name="theme-color" content="#07090a">
+<link rel="canonical" href="https://oswa-stack.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oswa Fatima | Cybersecurity Student">
+<meta property="og:description" content="Web application security student and aspiring penetration tester. Security tools, lab work, and technical skills.">
+<meta property="og:url" content="https://oswa-stack.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Oswa Fatima","url":"https://oswa-stack.github.io/","jobTitle":"Cybersecurity Student","affiliation":{"@type":"CollegeOrUniversity","name":"Bahauddin Zakariya University"},"sameAs":["https://github.com/Oswa-stack","https://www.linkedin.com/in/oswa-fatima-cyber","https://tryhackme.com/p/oswafatima06"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0e1113; --panel:#151a1d; --line:#232a2f; --text:#e6eaec; --muted:#97a2a8;
-  --accent:#4fd1c0; --accent-dim:rgba(79,209,192,.12);
-  --head:"Space Grotesk","Segoe UI",system-ui,sans-serif;
-  --body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
-  color-scheme:dark;
-}
+:root{--bg:#07090a;--panel:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--text:#e8edeb;--muted:#98a5a0;--em:#10b981;--em2:#34d399;--dim:rgba(16,185,129,.12);
+--head:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--body)}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
-h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55rem 38rem at 85% -8%,rgba(16,185,129,.15),transparent 62%),radial-gradient(40rem 30rem at -8% 45%,rgba(16,185,129,.06),transparent 60%)}
+a{color:var(--em2);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--em2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--em);color:#04130d;padding:.5rem 1rem;border-radius:6px;z-index:50}
+.skip:focus{left:.75rem}
+.eyebrow{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--em2)}
 
-nav{position:sticky;top:0;z-index:10;background:rgba(14,17,19,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:3.6rem}
-nav .brand{font:700 1.05rem var(--head);color:var(--text);text-decoration:none}
-nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--muted);text-decoration:none;font-size:.95rem}
-nav ul a:hover{color:var(--text)}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,9,10,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:3.7rem}
+.brand{font:700 1.05rem var(--head);color:var(--text);text-decoration:none}
+.brand span{color:var(--em2)}
+nav ul{display:flex;gap:1.7rem;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:.3rem 0;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
+nav ul a:hover,nav ul a.on{color:var(--text);border-color:var(--em)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:2.5rem;height:2.5rem;cursor:pointer}
+.menu svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 
-.hero{padding:5.5rem 0 4.5rem}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
-.hero h1{font-size:clamp(2.4rem,5.5vw,3.8rem);letter-spacing:-.02em}
-.headline{margin:1rem 0 0;font:500 1.05rem var(--head);color:var(--accent)}
-.meta-line{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
-.intro{margin:1.1rem 0 0;color:var(--muted);max-width:34rem}
+.hero{position:relative;padding:5.5rem 0 5rem}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.3rem .9rem;font-size:.85rem;color:var(--muted)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px var(--dim)}
+.hero h1{font-size:clamp(2.8rem,6.5vw,4.6rem);letter-spacing:-.03em;margin-top:1.4rem}
+.hero h1 em{font-style:normal;color:var(--em2)}
+.headline{margin:1.1rem 0 0;font:500 1.08rem var(--head);color:var(--em2)}
+.meta{margin:.5rem 0 0;color:var(--muted);font-size:.95rem}
+.intro{margin:1.3rem 0 0;color:#c4cecb;max-width:35rem}
 .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:6px;font:500 .98rem var(--body);text-decoration:none;border:1px solid var(--line);color:var(--text);transition:border-color .2s,background .2s}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#06201c}
-.btn.primary:hover{background:#6fe0d1}
-.social{display:flex;gap:1.2rem;margin-top:1.6rem}
-.social a{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);text-decoration:none;font-size:.95rem}
-.social a:hover{color:var(--accent)}
-.social svg{width:20px;height:20px;fill:currentColor}
-.visual svg{width:100%;height:auto;display:block}
-.visual .pulse{stroke-dasharray:6 150;animation:flow 5s linear infinite}
-@keyframes flow{from{stroke-dashoffset:156}to{stroke-dashoffset:0}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.4rem;border-radius:8px;font:500 .97rem var(--body);text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--panel);transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{border-color:var(--em);transform:translateY(-2px)}
+.btn.p{background:var(--em);border-color:var(--em);color:#04130d;font-weight:500}
+.btn.p:hover{background:var(--em2)}
+.social{display:flex;gap:1.3rem;margin-top:1.6rem}
+.social a{color:var(--muted);text-decoration:none;font-size:.93rem}
+.social a:hover{color:var(--em2)}
 
-section{padding:4.5rem 0;border-top:1px solid var(--line)}
-section h2{font-size:1.9rem;letter-spacing:-.01em}
-.sub{margin:.6rem 0 2.2rem;color:var(--muted);max-width:40rem}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-.about p{margin:0 0 1.1rem;color:#c9d1d5}
-.about .lead{color:var(--text);font-size:1.12rem}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.panel{overflow:hidden}
+.panel svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.panel .pulse{stroke-dasharray:7 160;animation:flow 6s linear infinite}
+@keyframes flow{from{stroke-dashoffset:167}to{stroke-dashoffset:0}}
+.panel dl{margin:0;padding:.6rem 1.4rem 1rem}
+.panel .row{display:grid;grid-template-columns:7.2rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.panel .row:last-child{border:0}
+.panel dt{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:.2rem}
+.panel dd{margin:0}
 
-.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
-.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:.4rem .95rem;border-radius:999px;font:500 .9rem var(--body);cursor:pointer;transition:all .2s}
-.filters button:hover{border-color:var(--accent);color:var(--text)}
-.filters button[aria-pressed="true"]{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
-.cat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.5rem}
-.cat h3{font-size:1.05rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
-.cat h3 svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.cat ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-.cat li{font-size:.9rem;padding:.25rem .75rem .25rem .6rem;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;gap:.5rem;color:#d3dade}
+section{padding:5.5rem 0;border-top:1px solid var(--line)}
+.head{margin-bottom:2.6rem}
+.head h2{font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.02em;margin-top:.6rem}
+.head p{margin:.8rem 0 0;color:var(--muted);max-width:40rem}
+
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.about .big{font:500 clamp(1.4rem,2.8vw,1.9rem)/1.35 var(--head);letter-spacing:-.01em;margin:0}
+.about .big em{font-style:normal;color:var(--em2)}
+.about p{margin:0 0 1.15rem;color:#c4cecb}
+.journey{list-style:none;margin:2.2rem 0 0;padding:0;border-left:1px solid var(--line)}
+.journey li{position:relative;padding:0 0 1.3rem 1.5rem;font-size:.97rem}
+.journey li::before{content:"";position:absolute;left:-5px;top:.55rem;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--em)}
+.journey li:last-child{padding-bottom:0}
+.journey b{font:500 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--em2);display:block}
+
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:.4rem 1rem;border-radius:999px;font:500 .88rem var(--body);cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--text);border-color:var(--em)}
+.filters button[aria-pressed="true"]{background:var(--dim);border-color:var(--em);color:var(--em2)}
+.skills{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
+.cat{padding:1.5rem;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:border-color .25s}
+.cat:hover{border-color:rgba(16,185,129,.45)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.cat h3{font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.cat h3 svg{width:19px;height:19px;stroke:var(--em2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cat ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.cat li{font-size:.87rem;padding:.22rem .7rem .22rem .55rem;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;gap:.45rem;color:#d4dcd9}
 .cat li::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
-.cat li[data-level="hands-on"]::before{background:var(--accent)}
+.cat li[data-level="hands-on"]::before{background:var(--em)}
 .cat li[data-level="studying"]::before{border:1.5px solid var(--muted)}
 .cat li[hidden]{display:none}
-.skills .cat:nth-child(odd):last-child{grid-column:1/-1}
-.key{margin-top:1.6rem;color:var(--muted);font-size:.88rem}
+.key{margin-top:1.4rem;color:var(--muted);font-size:.86rem}
 
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--accent);transform:translateY(-3px)}
-.card .tag{color:var(--accent);font-size:.85rem;font-weight:500}
-.card h3{font-size:1.15rem;margin:.4rem 0 .7rem}
-.card p{margin:0;color:var(--muted);font-size:.95rem}
-.card details{margin-top:1rem;font-size:.92rem;color:#c9d1d5}
-.card summary{cursor:pointer;color:var(--accent);font-weight:500}
-.card details p{margin:.6rem 0 0;color:#c9d1d5}
-.card .foot{margin-top:auto;padding-top:1.2rem;font-size:.92rem}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.proj{padding:2rem;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.proj:hover{transform:translateY(-4px);border-color:rgba(16,185,129,.5)}
+.proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.proj .no{font:500 .78rem var(--mono);color:var(--muted)}
+.proj h3{font-size:1.55rem;letter-spacing:-.01em}
+.proj p{margin:.8rem 0 0;color:#c4cecb}
+.proj h4{margin:1.5rem 0 .6rem;font:500 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.proj ul.f{margin:0;padding:0;list-style:none}
+.proj ul.f li{position:relative;padding:.25rem 0 .25rem 1.4rem;font-size:.95rem}
+.proj ul.f li::before{content:"";position:absolute;left:0;top:.85rem;width:.7rem;height:1.5px;background:var(--em)}
+.tech{display:flex;flex-wrap:wrap;gap:.45rem}
+.tech span{font:400 .8rem var(--mono);padding:.2rem .6rem;border-radius:6px;background:var(--dim);color:var(--em2)}
+.proj .btn{margin-top:auto;align-self:flex-start}
+.proj .spacer{flex:1;min-height:1.6rem}
 
-.labs{list-style:none;margin:0;padding:0}
-.labs li{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
-.labs li:first-child{border-top:1px solid var(--line)}
-.labs strong{font:500 1rem var(--head)}
-.labs span{color:var(--muted)}
+.labs{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
+.lab{padding:1.5rem;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.lab h3{font-size:1.05rem;margin-bottom:.8rem}
+.lab p{margin:0;color:#c4cecb;font-size:.95rem}
+.lab.w{grid-column:span 6}
+.lab.m{grid-column:span 2}
+.lab.h{grid-column:span 3}
+.stat{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line);font-size:.95rem}
+.stat:first-of-type{border-top:0}
+.badge{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px;align-self:start;text-align:center;border:1px solid var(--line);color:var(--muted)}
+.badge.done{background:var(--dim);color:var(--em2);border-color:rgba(16,185,129,.4)}
+.badge.go{color:#d8e3df;border-style:dashed}
 
-.contact p{max-width:36rem;color:#c9d1d5;margin:0 0 1.6rem}
-footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.88rem}
+.cert{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;padding:2.2rem;max-width:760px}
+.seal{width:5.5rem;height:5.5rem;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(16,185,129,.5);background:radial-gradient(circle,rgba(16,185,129,.22),transparent 70%)}
+.seal svg{width:38px;height:38px;stroke:var(--em2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cert h3{font-size:1.35rem;margin:.5rem 0 .4rem}
+.cert p{margin:0;color:var(--muted)}
 
-@media (max-width:860px){
-  .hero .wrap,.about{grid-template-columns:1fr}
-  .visual{max-width:380px}
-  .cards{grid-template-columns:1fr 1fr}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:.5rem;bottom:.5rem;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 2.2rem 3rem}
+.tl li:last-child{padding-bottom:0}
+.tl .dot{position:absolute;left:0;top:.15rem;width:23px;height:23px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.tl .now .dot{border-color:var(--em);box-shadow:0 0 0 6px var(--dim)}
+.tl h3{font-size:1.15rem;margin:.2rem 0 .3rem}
+.tl p{margin:0;color:#c4cecb}
+.tl .when{font:500 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tl .now .when{color:var(--em2)}
+.note{margin-top:2rem;color:var(--muted);font-size:.9rem}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:3rem}
+.contact h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+.contact p{margin:1rem 0 0;color:#c4cecb}
+.links{display:grid;gap:.7rem}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.links a:hover{border-color:var(--em);transform:translateX(4px)}
+.links small{color:var(--muted);font:400 .8rem var(--mono)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.86rem}
+.top{position:fixed;right:1.2rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;border:1px solid var(--line);background:rgba(13,17,19,.9);color:var(--em2);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:15}
+.top.show{opacity:1;pointer-events:auto}
+.top:hover{transform:translateY(-3px);border-color:var(--em)}
+.top svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+ .hero .wrap,.about,.contact{grid-template-columns:1fr;gap:2.5rem}
+ .skills .cat,.s2,.s3,.s4{grid-column:span 3}
+ .skills .s4{grid-column:span 6}
+ .labs .lab.m,.labs .lab.h{grid-column:span 3}
+ .projects{grid-template-columns:1fr}
 }
-@media (max-width:640px){
-  body{font-size:16px}
-  nav ul{gap:1rem}
-  .skills,.cards{grid-template-columns:1fr}
-  .labs li{grid-template-columns:1fr;gap:.3rem}
-  nav ul li:nth-child(n+4){display:none}
+@media (max-width:720px){
+ body{font-size:16px}
+ .menu{display:grid;place-items:center}
+ nav ul{position:absolute;top:3.7rem;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,9,10,.97);border-bottom:1px solid var(--line);padding:.5rem 1.5rem 1rem;display:none}
+ nav ul.open{display:flex}
+ nav ul a{display:block;padding:.8rem 0;border:0}
+ .hero{padding:3.5rem 0}
+ section{padding:4rem 0}
+ .skills .cat,.skills .s4,.labs .lab,.labs .lab.m,.labs .lab.h{grid-column:span 6}
+ .stat{grid-template-columns:1fr;gap:.4rem}
+ .cert{grid-template-columns:1fr;padding:1.6rem}
+ .contact{padding:1.8rem}
+ .panel .row{grid-template-columns:1fr;gap:.2rem}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .visual .pulse{animation:none;stroke-dasharray:none}
-  .card:hover{transform:none}
+ html{scroll-behavior:auto}
+ .panel .pulse{animation:none;stroke-dasharray:none}
+ .js .reveal{opacity:1;transform:none;transition:none}
+ .btn:hover,.proj:hover,.links a:hover,.top:hover{transform:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Oswa Fatima</a>
-    <ul>
+    <a class="brand" href="#top">Oswa<span>.</span>Fatima</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul id="links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#labs">Lab work</a></li>
+      <li><a href="#labs">Labs</a></li>
+      <li><a href="#certifications">Certification</a></li>
+      <li><a href="#writeups">Write-ups</a></li>
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Oswa Fatima</h1>
+      <span class="chip"><i></i>Looking for a summer 2027 internship</span>
+      <h1>Oswa <em>Fatima</em></h1>
       <p class="headline">Cybersecurity Student | Web Application Security | Aspiring Penetration Tester</p>
-      <p class="meta-line">BS Cybersecurity at Bahauddin Zakariya University, Multan. Expected graduation: May 2029.</p>
+      <p class="meta">BS Cybersecurity at Bahauddin Zakariya University, Multan. Expected graduation: May 2029.</p>
       <p class="intro">I study how systems get attacked so I can understand how they are defended. I learn by doing: testing web applications in authorized labs, analyzing network traffic, and building small security tools.</p>
       <div class="actions">
-        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn p" href="#projects">View Projects</a>
         <a class="btn" href="#contact">Contact Me</a>
       </div>
       <div class="social">
-        <a href="https://github.com/Oswa-stack" aria-label="GitHub profile">GitHub</a>
-        <a href="https://www.linkedin.com/in/oswa-fatima-cyber" aria-label="LinkedIn profile">LinkedIn</a>
+        <a href="https://github.com/Oswa-stack">GitHub</a>
+        <a href="https://www.linkedin.com/in/oswa-fatima-cyber">LinkedIn</a>
+        <a href="https://tryhackme.com/p/oswafatima06">TryHackMe</a>
       </div>
     </div>
-    <div class="visual" aria-hidden="true">
-      <svg viewBox="0 0 400 400" fill="none">
-        <path d="M200 30 340 90v110c0 80-60 135-140 170C120 335 60 280 60 200V90z" stroke="#232a2f" stroke-width="1.5"/>
-        <path d="M200 70 305 112v88c0 62-45 104-105 132-60-28-105-70-105-132v-88z" stroke="#2b343a" stroke-width="1.5"/>
-        <path class="route" d="M110 150 200 120 290 165 255 255 150 270z" stroke="#2b343a" stroke-width="1.5"/>
-        <path d="M110 150 255 255M200 120 150 270M290 165 110 150" stroke="#1d2428" stroke-width="1"/>
-        <path class="pulse" d="M110 150 200 120 290 165 255 255 150 270 110 150" stroke="#4fd1c0" stroke-width="2.5" stroke-linecap="round"/>
-        <g fill="#0e1113" stroke="#4fd1c0" stroke-width="1.8">
-          <circle cx="110" cy="150" r="7"/><circle cx="200" cy="120" r="7"/><circle cx="290" cy="165" r="7"/>
-          <circle cx="255" cy="255" r="7"/><circle cx="150" cy="270" r="7"/>
-        </g>
-        <circle cx="200" cy="120" r="2.5" fill="#4fd1c0"/>
+    <aside class="glass panel reveal" aria-label="Profile summary">
+      <svg viewBox="0 0 400 190" fill="none" aria-hidden="true">
+        <path d="M60 150 150 60 250 110 340 40M150 60 130 160 250 110 300 160M60 150 130 160M340 40 300 160" stroke="#1d2a26" stroke-width="1.2"/>
+        <path d="M60 150 150 60 250 110 340 40" stroke="#25362f" stroke-width="1.5"/>
+        <path class="pulse" d="M60 150 150 60 250 110 340 40" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#07090a" stroke="#10b981" stroke-width="1.8"><circle cx="60" cy="150" r="6"/><circle cx="150" cy="60" r="6"/><circle cx="250" cy="110" r="6"/><circle cx="340" cy="40" r="6"/><circle cx="130" cy="160" r="5"/><circle cx="300" cy="160" r="5"/></g>
       </svg>
-    </div>
+      <dl>
+        <div class="row"><dt>Education</dt><dd>BS Cybersecurity, Bahauddin Zakariya University</dd></div>
+        <div class="row"><dt>Location</dt><dd>Multan, Pakistan</dd></div>
+        <div class="row"><dt>Focus</dt><dd>Web application security</dd></div>
+        <div class="row"><dt>Tools built</dt><dd>CommandInjector v2.0, CyberShield v2.0</dd></div>
+        <div class="row"><dt>Graduation</dt><dd>Expected May 2029</dd></div>
+      </dl>
+    </aside>
   </div>
 </header>
 
 <section id="about">
-  <div class="wrap">
-    <h2>About</h2>
-    <p class="sub">An undergraduate building real skills, one lab at a time.</p>
-    <div class="about">
-      <div>
-        <p class="lead">I am a Cybersecurity undergraduate at Bahauddin Zakariya University in Multan, working toward a career in penetration testing and application security.</p>
-        <p>My path started with C++ and moved through Linux, networking fundamentals, and packet analysis in Wireshark. From there I went into web application security, where I learned how SQL injection, cross-site scripting, broken access control, and authentication flaws actually work, and how each one is fixed.</p>
-      </div>
-      <div>
-        <p>I am drawn to finding weaknesses before attackers do. Understanding an attack in detail is what makes a fix concrete, so I practice in authorized environments such as PortSwigger Web Security Academy, DVWA, and TryHackMe, and I write down what I learn so it stays accurate.</p>
-        <p>I learn by building and testing rather than only reading, and I follow a structured roadmap so my skills compound. I want to work on real security problems: testing applications, finding weaknesses early, and helping teams fix them.</p>
-      </div>
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <p class="big" style="margin-top:.9rem">An undergraduate building real skills, <em>one lab at a time.</em></p>
+      <ol class="journey" aria-label="Learning journey">
+        <li><b>Start</b>C++ programming</li>
+        <li><b>Foundations</b>Linux and networking fundamentals</li>
+        <li><b>Traffic</b>Packet analysis in Wireshark</li>
+        <li><b>Now</b>Web application security</li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <p>I am a Cybersecurity undergraduate at Bahauddin Zakariya University in Multan, working toward a career in penetration testing and application security.</p>
+      <p>My path started with C++ and moved through Linux, networking fundamentals, and packet analysis in Wireshark. From there I went into web application security, where I learned how SQL injection, cross-site scripting, broken access control, and authentication flaws actually work, and how each one is fixed.</p>
+      <p>I am drawn to finding weaknesses before attackers do. Understanding an attack in detail is what makes a fix concrete, so I practice in authorized environments such as PortSwigger Web Security Academy, DVWA, and TryHackMe, and I write down what I learn so it stays accurate.</p>
+      <p>I learn by building and testing rather than only reading, and I follow a structured roadmap so my skills compound. I want to work on real security problems: testing applications, finding weaknesses early, and helping teams fix them.</p>
     </div>
   </div>
 </section>
 
 <section id="skills">
   <div class="wrap">
-    <h2>Technical skills</h2>
-    <p class="sub">Grouped by area. The marker shows how I have used each one.</p>
+    <div class="head reveal"><span class="eyebrow">Technical skills</span><h2>What I work with</h2><p>Grouped by area. The marker shows how I have used each one.</p></div>
     <div class="filters" role="group" aria-label="Filter skills">
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="hands-on" aria-pressed="false">Hands-on</button>
       <button type="button" data-filter="studying" aria-pressed="false">Studying</button>
     </div>
     <div class="skills">
-      <div class="cat">
-        <h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Operating systems</h3>
-        <ul>
-          <li data-level="hands-on">Linux</li><li data-level="hands-on">Kali Linux</li><li data-level="hands-on">Windows</li>
-        </ul>
-      </div>
-      <div class="cat">
-        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5 6 16.5M12 7.5l6 9M7.5 19h9"/></svg>Networking</h3>
-        <ul>
-          <li data-level="hands-on">TCP/IP</li><li data-level="hands-on">DNS</li><li data-level="hands-on">ARP</li><li data-level="hands-on">TCP handshake</li><li data-level="hands-on">HTTP / HTTPS</li><li data-level="studying">TLS</li><li data-level="studying">OSI model</li>
-        </ul>
-      </div>
-      <div class="cat">
-        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Reconnaissance</h3>
-        <ul>
-          <li data-level="hands-on">Nmap</li><li data-level="hands-on">Subfinder</li><li data-level="hands-on">Amass</li><li data-level="hands-on">httpx</li><li data-level="hands-on">gobuster</li><li data-level="hands-on">ffuf</li><li data-level="hands-on">katana</li><li data-level="hands-on">nuclei</li><li data-level="hands-on">nikto</li><li data-level="hands-on">theHarvester</li><li data-level="hands-on">waybackurls</li><li data-level="hands-on">GAU and LinkFinder</li><li data-level="hands-on">Google and GitHub dorking</li>
-        </ul>
-      </div>
-      <div class="cat">
-        <h3><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Security tools</h3>
-        <ul>
-          <li data-level="hands-on">Burp Suite</li><li data-level="hands-on">Wireshark</li><li data-level="hands-on">sqlmap</li><li data-level="hands-on">OWASP ZAP</li><li data-level="hands-on">Hashcat</li><li data-level="hands-on">John the Ripper</li><li data-level="hands-on">Hydra</li><li data-level="hands-on">Postman</li>
-        </ul>
-      </div>
-      <div class="cat">
-        <h3><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Web security</h3>
-        <ul>
-          <li data-level="hands-on">SQL injection (UNION, blind, time-based, error-based)</li><li data-level="hands-on">Cross-site scripting</li><li data-level="hands-on">IDOR and access control</li><li data-level="hands-on">JWT</li><li data-level="hands-on">API security (REST, GraphQL, mass assignment)</li><li data-level="hands-on">CSRF</li><li data-level="hands-on">SSRF</li><li data-level="hands-on">WAF and filter bypass concepts</li><li data-level="studying">Broken authentication</li><li data-level="studying">CORS</li><li data-level="studying">Command injection</li><li data-level="studying">XML security</li><li data-level="studying">OWASP Top 10</li>
-        </ul>
-      </div>
-      <div class="cat">
-        <h3><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Programming and scripting</h3>
-        <ul>
-          <li data-level="hands-on">C++</li><li data-level="hands-on">Bash</li><li data-level="hands-on">Python</li>
-        </ul>
-      </div>
-      <div class="cat">
-        <h3><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>Defensive security</h3>
-        <ul>
-          <li data-level="hands-on">Network traffic analysis</li><li data-level="studying">Secure remediation (parameterized queries, input validation)</li>
-        </ul>
-      </div>
+      <div class="cat s2 reveal"><h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Operating systems</h3>
+        <ul><li data-level="hands-on">Linux</li><li data-level="hands-on">Kali Linux</li><li data-level="hands-on">Windows</li></ul></div>
+      <div class="cat s2 reveal"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5 6 16.5M12 7.5l6 9M7.5 19h9"/></svg>Networking</h3>
+        <ul><li data-level="hands-on">TCP/IP</li><li data-level="hands-on">DNS</li><li data-level="hands-on">ARP</li><li data-level="hands-on">TCP handshake</li><li data-level="hands-on">HTTP / HTTPS</li><li data-level="studying">TLS</li><li data-level="studying">OSI model</li></ul></div>
+      <div class="cat s2 reveal"><h3><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Programming and scripting</h3>
+        <ul><li data-level="hands-on">C++</li><li data-level="hands-on">Bash</li><li data-level="hands-on">Python</li></ul></div>
+      <div class="cat s3 reveal"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Reconnaissance</h3>
+        <ul><li data-level="hands-on">Nmap</li><li data-level="hands-on">Subfinder</li><li data-level="hands-on">Amass</li><li data-level="hands-on">httpx</li><li data-level="hands-on">gobuster</li><li data-level="hands-on">ffuf</li><li data-level="hands-on">katana</li><li data-level="hands-on">nuclei</li><li data-level="hands-on">nikto</li><li data-level="hands-on">theHarvester</li><li data-level="hands-on">waybackurls</li><li data-level="hands-on">GAU and LinkFinder</li><li data-level="hands-on">Google and GitHub dorking</li></ul></div>
+      <div class="cat s3 reveal"><h3><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Security tools</h3>
+        <ul><li data-level="hands-on">Burp Suite</li><li data-level="hands-on">Wireshark</li><li data-level="hands-on">sqlmap</li><li data-level="hands-on">OWASP ZAP</li><li data-level="hands-on">Hashcat</li><li data-level="hands-on">John the Ripper</li><li data-level="hands-on">Hydra</li><li data-level="hands-on">Postman</li></ul></div>
+      <div class="cat s4 reveal"><h3><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Web security</h3>
+        <ul><li data-level="hands-on">SQL injection (UNION, blind, time-based, error-based)</li><li data-level="hands-on">Cross-site scripting</li><li data-level="hands-on">IDOR and access control</li><li data-level="hands-on">JWT</li><li data-level="hands-on">API security (REST, GraphQL, mass assignment)</li><li data-level="hands-on">CSRF</li><li data-level="hands-on">SSRF</li><li data-level="hands-on">WAF and filter bypass concepts</li><li data-level="studying">Broken authentication</li><li data-level="studying">CORS</li><li data-level="studying">Command injection</li><li data-level="studying">XML security</li><li data-level="studying">OWASP Top 10</li></ul></div>
+      <div class="cat s2 reveal"><h3><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>Defensive security</h3>
+        <ul><li data-level="hands-on">Network traffic analysis</li><li data-level="studying">Secure remediation (parameterized queries, input validation)</li></ul></div>
     </div>
     <p class="key">Hands-on: practiced in labs or with the tool. Studying: learning in progress or understood conceptually.</p>
   </div>
@@ -238,22 +305,29 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);f
 
 <section id="projects">
   <div class="wrap">
-    <h2>Projects</h2>
-    <p class="sub">Small, working tools built while learning. Each one is tested only on systems I am authorized to test.</p>
-    <div class="cards">
-      <article class="card">
-        <span class="tag">C++</span>
+    <div class="head reveal"><span class="eyebrow">Featured projects</span><h2>Tools I have built</h2><p>Small, working tools built while learning. Each one is tested only on systems I am authorized to test.</p></div>
+    <div class="projects">
+      <article class="glass proj reveal">
+        <div class="top"><span class="tag eyebrow">C++</span><span class="no">01</span></div>
         <h3>CommandInjector v2.0</h3>
         <p>A C++ command injection detection tool targeting OWASP A03:2021.</p>
-        <details><summary>More detail</summary><p>Tested live against DVWA, where it detected real vulnerabilities.</p></details>
-        <div class="foot"><a href="https://github.com/Oswa-stack/command.injector">View on GitHub</a></div>
+        <h4>Key features</h4>
+        <ul class="f"><li>Automated payload delivery to target input fields</li><li>Detects vulnerable vs. non-vulnerable responses</li><li>Live-tested and confirmed against DVWA</li><li>Generates a detailed vulnerability report</li></ul>
+        <h4>Technologies</h4>
+        <div class="tech"><span>C++</span><span>DVWA</span><span>Kali Linux</span><span>OWASP A03:2021</span></div>
+        <div class="spacer"></div>
+        <a class="btn" href="https://github.com/Oswa-stack/command.injector">View on GitHub</a>
       </article>
-      <article class="card">
-        <span class="tag">Bash</span>
+      <article class="glass proj reveal">
+        <div class="top"><span class="tag eyebrow">Bash</span><span class="no">02</span></div>
         <h3>CyberShield v2.0</h3>
         <p>A Bash network risk assessment and reconnaissance tool built on Kali Linux.</p>
-        <details><summary>More detail</summary><p>Automates port scanning, service detection, and risk classification using nmap.</p></details>
-        <div class="foot"><a href="https://github.com/Oswa-stack/CyberShield">View on GitHub</a></div>
+        <h4>Key features</h4>
+        <ul class="f"><li>Automated port and service scanning via nmap</li><li>Risk classification: Critical / High / Medium / Low</li><li>Detects dangerous open ports (Telnet, FTP, HTTP)</li><li>Generates a reconnaissance report</li></ul>
+        <h4>Technologies</h4>
+        <div class="tech"><span>Bash</span><span>nmap</span><span>Kali Linux</span></div>
+        <div class="spacer"></div>
+        <a class="btn" href="https://github.com/Oswa-stack/CyberShield">View on GitHub</a>
       </article>
     </div>
   </div>
@@ -261,59 +335,110 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);f
 
 <section id="labs">
   <div class="wrap">
-    <h2>Lab work</h2>
-    <p class="sub">Hands-on practice in environments built for legal security testing.</p>
-    <ul class="labs">
-      <li><strong>PortSwigger Web Security Academy</strong><span>Labs completed for SQL injection, access control, API testing (REST and GraphQL), and JWT. CSRF and SSRF modules completed. Cross-site scripting labs in progress.</span></li>
-      <li><strong>DVWA</strong><span>SQL injection at Low, Medium, and High security levels, plus reflected, stored, and DOM-based XSS.</span></li>
-      <li><strong>TryHackMe</strong><span>Guided rooms covering security fundamentals. <a href="https://tryhackme.com/p/oswafatima06">View profile</a></span></li>
-      <li><strong>Wireshark</strong><span>Capturing and reading traffic to observe DNS, ARP, the TCP handshake, and HTTP in practice.</span></li>
-      <li><strong>Kali Linux</strong><span>Daily command-line practice in a local virtual machine lab.</span></li>
-    </ul>
+    <div class="head reveal"><span class="eyebrow">Lab experience</span><h2>Hands-on practice</h2><p>Environments built for legal security testing.</p></div>
+    <div class="labs">
+      <div class="lab w reveal"><h3>PortSwigger Web Security Academy</h3>
+        <div class="stat"><span class="badge done">Completed</span><span>Labs for SQL injection, access control, API testing (REST and GraphQL), and JWT.</span></div>
+        <div class="stat"><span class="badge done">Completed</span><span>CSRF and SSRF modules.</span></div>
+        <div class="stat"><span class="badge go">In progress</span><span>Cross-site scripting labs.</span></div>
+      </div>
+      <div class="lab h reveal"><h3>DVWA</h3><p>SQL injection at Low, Medium, and High security levels, plus reflected, stored, and DOM-based XSS.</p></div>
+      <div class="lab h reveal"><h3>TryHackMe</h3><p>Guided rooms covering security fundamentals. <a href="https://tryhackme.com/p/oswafatima06">View profile</a></p></div>
+      <div class="lab h reveal"><h3>Wireshark</h3><p>Capturing and reading traffic to observe DNS, ARP, the TCP handshake, and HTTP in practice.</p></div>
+      <div class="lab h reveal"><h3>Kali Linux</h3><p>Daily command-line practice in a local virtual machine lab.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Certification</span><h2>Credentials</h2></div>
+    <div class="glass cert reveal">
+      <div class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 4.5-2.5 4.5 2.5-1.5-7"/></svg></div>
+      <div>
+        <span class="eyebrow">Completed &middot; December 2026</span>
+        <h3>AI Fluency: Framework and Foundations</h3>
+        <p>Issued by Claude Academy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="writeups">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Write-ups</span><h2>What I've documented</h2><p>Full technical write-ups on vulnerabilities I've found and exploited in authorized labs.</p></div>
+    <div class="projects">
+      <article class="glass proj reveal">
+        <div class="top"><span class="tag eyebrow">SQL injection</span><span class="no">01</span></div>
+        <h3>Two Real Extractions, Two Database Engines</h3>
+        <p>A PostgreSQL visible error-based extraction and an Oracle conditional-error blind extraction, both solved on PortSwigger Web Security Academy.</p>
+        <h4>Covers</h4>
+        <ul class="f"><li>Turning a database error into a direct data leak</li><li>Building a true/false oracle from a deliberate error</li><li>Automating character extraction with Burp Intruder</li></ul>
+        <div class="spacer"></div>
+        <a class="btn" href="writeups/sqli-dvwa.html">Read the write-up</a>
+      </article>
+    </div>
   </div>
 </section>
 
 <section id="roadmap">
   <div class="wrap">
-    <h2>Next on my roadmap</h2>
-    <p class="sub">What I am studying now and what comes after. Nothing in this section is claimed as completed.</p>
-    <ul class="labs">
-      <li><strong>Studying now</strong><span>Broken authentication, CORS misconfiguration, and command injection.</span></li>
-      <li><strong>Next</strong><span>Remaining PortSwigger XSS labs, chaining vulnerabilities, XXE, business logic flaws, and cryptographic failures.</span></li>
-      <li><strong>Later</strong><span>HTTP request smuggling, web cache attacks, and race conditions.</span></li>
-    </ul>
+    <div class="head reveal"><span class="eyebrow">Learning roadmap</span><h2>Next on my roadmap</h2><p>What I am studying now and what comes after.</p></div>
+    <ol class="tl">
+      <li class="now reveal"><span class="dot"></span><span class="when">Studying now</span><h3>Core web vulnerabilities</h3><p>Broken authentication, CORS misconfiguration, and command injection.</p></li>
+      <li class="reveal"><span class="dot"></span><span class="when">Next</span><h3>Going deeper</h3><p>Remaining PortSwigger XSS labs, chaining vulnerabilities, XXE, business logic flaws, and cryptographic failures.</p></li>
+      <li class="reveal"><span class="dot"></span><span class="when">Later</span><h3>Advanced topics</h3><p>HTTP request smuggling, web cache attacks, and race conditions.</p></li>
+    </ol>
+    <p class="note">Nothing in this section is claimed as completed.</p>
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
-    <p class="sub">I am looking for a summer 2027 internship in security. Email or LinkedIn both work.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:oswaimtiaz@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/oswa-fatima-cyber">LinkedIn</a>
-      <a class="btn" href="https://github.com/Oswa-stack">See my code on GitHub</a>
+    <div class="glass contact reveal">
+      <div>
+        <h2>Let us talk</h2>
+        <p>I am looking for a summer 2027 internship in security. Email or LinkedIn both work.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:oswaimtiaz@gmail.com">Email <small>oswaimtiaz@gmail.com</small></a>
+        <a href="https://www.linkedin.com/in/oswa-fatima-cyber">LinkedIn <small>oswa-fatima-cyber</small></a>
+        <a href="https://github.com/Oswa-stack">GitHub <small>Oswa-stack</small></a>
+        <a href="https://tryhackme.com/p/oswafatima06">TryHackMe <small>oswafatima06</small></a>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="wrap">All testing shown on this site was performed on systems I own or am explicitly authorized to test.</div>
-</footer>
+<footer><div class="wrap">All testing shown on this site was performed on systems I own or am explicitly authorized to test.</div></footer>
+<button class="top" id="top-btn" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button>
 
 <script>
-(function () {
-  var buttons = document.querySelectorAll('.filters button');
-  var items = document.querySelectorAll('.cat li');
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-filter');
-      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      items.forEach(function (li) {
-        li.hidden = f !== 'all' && li.getAttribute('data-level') !== f;
-      });
-    });
-  });
+(function(){
+  var d=document,root=d.documentElement;root.classList.add('js');
+  var menu=d.getElementById('menu'),list=d.getElementById('links');
+  menu.addEventListener('click',function(){var o=list.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu');});
+  list.addEventListener('click',function(e){if(e.target.tagName==='A'){list.classList.remove('open');menu.setAttribute('aria-expanded','false');}});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&list.classList.contains('open')){list.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
+  var fb=d.querySelectorAll('.filters button'),items=d.querySelectorAll('.cat li');
+  fb.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-filter');
+    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    items.forEach(function(li){li.hidden=f!=='all'&&li.getAttribute('data-level')!==f;});});});
+  var els=d.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+  var links=d.querySelectorAll('nav ul a'),secs=[];
+  links.forEach(function(a){var s=d.querySelector(a.getAttribute('href'));if(s)secs.push([a,s]);});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});secs.forEach(function(p){if(p[1]===e.target)p[0].classList.add('on');});}});},{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(p){so.observe(p[1]);});
+  }
+  var tb=d.getElementById('top-btn');
+  window.addEventListener('scroll',function(){tb.classList.toggle('show',window.scrollY>700);},{passive:true});
+  tb.addEventListener('click',function(){window.scrollTo({top:0});});
 })();
 </script>
 </body>
