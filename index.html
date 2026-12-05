@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oswa Fatima | Cybersecurity Student</title>
+<meta name="description" content="Cybersecurity student and aspiring SOC analyst with a focus on application security. Security tools, lab work, and technical skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1113; --panel:#151a1d; --line:#232a2f; --text:#e6eaec; --muted:#97a2a8;
+  --accent:#4fd1c0; --accent-dim:rgba(79,209,192,.12);
+  --head:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--body)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(14,17,19,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:3.6rem}
+nav .brand{font:700 1.05rem var(--head);color:var(--text);text-decoration:none}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav ul a:hover{color:var(--text)}
+
+.hero{padding:5.5rem 0 4.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.5vw,3.8rem);letter-spacing:-.02em}
+.headline{margin:1rem 0 0;font:500 1.05rem var(--head);color:var(--accent)}
+.meta-line{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
+.intro{margin:1.1rem 0 0;color:var(--muted);max-width:34rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:6px;font:500 .98rem var(--body);text-decoration:none;border:1px solid var(--line);color:var(--text);transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06201c}
+.btn.primary:hover{background:#6fe0d1}
+.social{display:flex;gap:1.2rem;margin-top:1.6rem}
+.social a{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);text-decoration:none;font-size:.95rem}
+.social a:hover{color:var(--accent)}
+.social svg{width:20px;height:20px;fill:currentColor}
+.visual svg{width:100%;height:auto;display:block}
+.visual .pulse{stroke-dasharray:6 150;animation:flow 5s linear infinite}
+@keyframes flow{from{stroke-dashoffset:156}to{stroke-dashoffset:0}}
+
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:1.9rem;letter-spacing:-.01em}
+.sub{margin:.6rem 0 2.2rem;color:var(--muted);max-width:40rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.about p{margin:0 0 1.1rem;color:#c9d1d5}
+.about .lead{color:var(--text);font-size:1.12rem}
+
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:.4rem .95rem;border-radius:999px;font:500 .9rem var(--body);cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--accent);color:var(--text)}
+.filters button[aria-pressed="true"]{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.5rem}
+.cat h3{font-size:1.05rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.cat h3 svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cat ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.cat li{font-size:.9rem;padding:.25rem .75rem .25rem .6rem;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;gap:.5rem;color:#d3dade}
+.cat li::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.cat li[data-level="hands-on"]::before{background:var(--accent)}
+.cat li[data-level="studying"]::before{border:1.5px solid var(--muted)}
+.cat li[hidden]{display:none}
+.skills .cat:nth-child(odd):last-child{grid-column:1/-1}
+.key{margin-top:1.6rem;color:var(--muted);font-size:.88rem}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card .tag{color:var(--accent);font-size:.85rem;font-weight:500}
+.card h3{font-size:1.15rem;margin:.4rem 0 .7rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card details{margin-top:1rem;font-size:.92rem;color:#c9d1d5}
+.card summary{cursor:pointer;color:var(--accent);font-weight:500}
+.card details p{margin:.6rem 0 0;color:#c9d1d5}
+.card .foot{margin-top:auto;padding-top:1.2rem;font-size:.92rem}
+
+.labs{list-style:none;margin:0;padding:0}
+.labs li{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.labs li:first-child{border-top:1px solid var(--line)}
+.labs strong{font:500 1rem var(--head)}
+.labs span{color:var(--muted)}
+
+.contact p{max-width:36rem;color:#c9d1d5;margin:0 0 1.6rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.88rem}
+
+@media (max-width:860px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .visual{max-width:380px}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  nav ul{gap:1rem}
+  .skills,.cards{grid-template-columns:1fr}
+  .labs li{grid-template-columns:1fr;gap:.3rem}
+  nav ul li:nth-child(n+4){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .visual .pulse{animation:none;stroke-dasharray:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Oswa Fatima</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#labs">Lab work</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Oswa Fatima</h1>
+      <p class="headline">Cybersecurity Student | Aspiring SOC Analyst | Application Security Enthusiast</p>
+      <p class="meta-line">BS Cybersecurity at Bahauddin Zakariya University, Multan. Expected graduation: May 2029.</p>
+      <p class="intro">I study how systems get attacked so I can understand how they are defended. I learn by doing: testing web applications in authorized labs, analyzing network traffic, and building small security tools.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/Oswa-stack" aria-label="GitHub profile">GitHub</a>
+        <a href="https://www.linkedin.com/in/oswa-fatima-cyber" aria-label="LinkedIn profile">LinkedIn</a>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none">
+        <path d="M200 30 340 90v110c0 80-60 135-140 170C120 335 60 280 60 200V90z" stroke="#232a2f" stroke-width="1.5"/>
+        <path d="M200 70 305 112v88c0 62-45 104-105 132-60-28-105-70-105-132v-88z" stroke="#2b343a" stroke-width="1.5"/>
+        <path class="route" d="M110 150 200 120 290 165 255 255 150 270z" stroke="#2b343a" stroke-width="1.5"/>
+        <path d="M110 150 255 255M200 120 150 270M290 165 110 150" stroke="#1d2428" stroke-width="1"/>
+        <path class="pulse" d="M110 150 200 120 290 165 255 255 150 270 110 150" stroke="#4fd1c0" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#0e1113" stroke="#4fd1c0" stroke-width="1.8">
+          <circle cx="110" cy="150" r="7"/><circle cx="200" cy="120" r="7"/><circle cx="290" cy="165" r="7"/>
+          <circle cx="255" cy="255" r="7"/><circle cx="150" cy="270" r="7"/>
+        </g>
+        <circle cx="200" cy="120" r="2.5" fill="#4fd1c0"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="sub">An undergraduate building real skills, one lab at a time.</p>
+    <div class="about">
+      <div>
+        <p class="lead">I am a Cybersecurity undergraduate at Bahauddin Zakariya University in Multan, working toward a career in security operations and application security.</p>
+        <p>My path started with C++ and moved through Linux, networking fundamentals, and packet analysis in Wireshark. From there I went into web application security, where I learned how SQL injection, cross-site scripting, broken access control, and authentication flaws actually work, and how each one is fixed.</p>
+      </div>
+      <div>
+        <p>I am drawn to defensive security. Understanding an attack in detail is what makes detection and remediation concrete, so I practice in authorized environments such as PortSwigger Web Security Academy, DVWA, and TryHackMe, and I write down what I learn so it stays accurate.</p>
+        <p>I learn by building and testing rather than only reading, and I follow a structured roadmap so my skills compound. I want to work on real security problems: spotting suspicious activity, finding weaknesses early, and helping teams fix them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Technical skills</h2>
+    <p class="sub">Grouped by area. The marker shows how I have used each one.</p>
+    <div class="filters" role="group" aria-label="Filter skills">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="hands-on" aria-pressed="false">Hands-on</button>
+      <button type="button" data-filter="studying" aria-pressed="false">Studying</button>
+    </div>
+    <div class="skills">
+      <div class="cat">
+        <h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Operating systems</h3>
+        <ul>
+          <li data-level="hands-on">Linux</li><li data-level="hands-on">Kali Linux</li><li data-level="hands-on">Windows</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5 6 16.5M12 7.5l6 9M7.5 19h9"/></svg>Networking</h3>
+        <ul>
+          <li data-level="hands-on">TCP/IP</li><li data-level="hands-on">DNS</li><li data-level="hands-on">ARP</li><li data-level="hands-on">TCP handshake</li><li data-level="hands-on">HTTP / HTTPS</li><li data-level="studying">TLS</li><li data-level="studying">OSI model</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Reconnaissance</h3>
+        <ul>
+          <li data-level="hands-on">Nmap</li><li data-level="hands-on">Subfinder</li><li data-level="hands-on">Amass</li><li data-level="hands-on">httpx</li><li data-level="hands-on">gobuster</li><li data-level="hands-on">ffuf</li><li data-level="hands-on">katana</li><li data-level="hands-on">nuclei</li><li data-level="hands-on">nikto</li><li data-level="hands-on">theHarvester</li><li data-level="hands-on">waybackurls</li><li data-level="hands-on">GAU and LinkFinder</li><li data-level="hands-on">Google and GitHub dorking</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Security tools</h3>
+        <ul>
+          <li data-level="hands-on">Burp Suite</li><li data-level="hands-on">Wireshark</li><li data-level="hands-on">sqlmap</li><li data-level="hands-on">OWASP ZAP</li><li data-level="hands-on">Hashcat</li><li data-level="hands-on">John the Ripper</li><li data-level="hands-on">Hydra</li><li data-level="hands-on">Postman</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Web security</h3>
+        <ul>
+          <li data-level="hands-on">SQL injection (UNION, blind, time-based, error-based)</li><li data-level="hands-on">Cross-site scripting</li><li data-level="hands-on">IDOR and access control</li><li data-level="hands-on">JWT</li><li data-level="hands-on">API security (REST, GraphQL, mass assignment)</li><li data-level="hands-on">CSRF</li><li data-level="hands-on">SSRF</li><li data-level="hands-on">WAF and filter bypass concepts</li><li data-level="studying">Broken authentication</li><li data-level="studying">CORS</li><li data-level="studying">Command injection</li><li data-level="studying">XML security</li><li data-level="studying">OWASP Top 10</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Programming and scripting</h3>
+        <ul>
+          <li data-level="hands-on">C++</li><li data-level="hands-on">Bash</li><li data-level="hands-on">Python</li>
+        </ul>
+      </div>
+      <div class="cat">
+        <h3><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>Defensive security</h3>
+        <ul>
+          <li data-level="hands-on">Network traffic analysis</li><li data-level="studying">SOC analyst fundamentals</li><li data-level="studying">Secure remediation (parameterized queries, input validation)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="key">Hands-on: practiced in labs or with the tool. Studying: learning in progress or understood conceptually.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Small, working tools built while learning. Each one is tested only on systems I am authorized to test.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">C++</span>
+        <h3>CommandInjector v2.0</h3>
+        <p>A tool for detecting injection vulnerabilities, mapped to OWASP A03:2021.</p>
+        <details><summary>More detail</summary><p>Tested live against DVWA, where it detected real vulnerabilities. Built to learn how injection testing works from the inside.</p></details>
+        <div class="foot"><a href="https://github.com/Oswa-stack/CommandInjector">View on GitHub</a></div>
+      </article>
+      <article class="card">
+        <span class="tag">Bash</span>
+        <h3>CyberShield v2.0</h3>
+        <p>A network reconnaissance toolkit written as a Bash script.</p>
+        <details><summary>More detail</summary><p>Automates early reconnaissance steps so the results are gathered in one consistent place.</p></details>
+        <div class="foot"><a href="https://github.com/Oswa-stack/CyberShield">View on GitHub</a></div>
+      </article>
+      <article class="card">
+        <span class="tag">C++</span>
+        <h3>Password strength checker</h3>
+        <p>An early project that evaluates how strong a password is.</p>
+        <details><summary>More detail</summary><p>Started as a way to practice C++ while learning why weak passwords fail against guessing and cracking tools.</p></details>
+        <div class="foot">In development</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="labs">
+  <div class="wrap">
+    <h2>Lab work</h2>
+    <p class="sub">Hands-on practice in environments built for legal security testing.</p>
+    <ul class="labs">
+      <li><strong>PortSwigger Web Security Academy</strong><span>Labs completed for SQL injection, access control, API testing (REST and GraphQL), and JWT. CSRF and SSRF modules completed. Cross-site scripting labs in progress.</span></li>
+      <li><strong>DVWA</strong><span>SQL injection at Low, Medium, and High security levels, plus reflected, stored, and DOM-based XSS.</span></li>
+      <li><strong>TryHackMe</strong><span>Guided rooms covering security fundamentals. <a href="https://tryhackme.com/p/oswafatima06">View profile</a></span></li>
+      <li><strong>Wireshark</strong><span>Capturing and reading traffic to observe DNS, ARP, the TCP handshake, and HTTP in practice.</span></li>
+      <li><strong>Kali Linux</strong><span>Daily command-line practice in a local virtual machine lab.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <h2>Next on my roadmap</h2>
+    <p class="sub">What I am studying now and what comes after. Nothing in this section is claimed as completed.</p>
+    <ul class="labs">
+      <li><strong>Studying now</strong><span>Broken authentication, CORS misconfiguration, and command injection.</span></li>
+      <li><strong>Next</strong><span>Remaining PortSwigger XSS labs, chaining vulnerabilities, XXE, business logic flaws, and cryptographic failures.</span></li>
+      <li><strong>Later</strong><span>HTTP request smuggling, web cache attacks, and race conditions.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">I am looking for a summer 2027 internship in security. Email or LinkedIn both work.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:oswaimtiaz@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/oswa-fatima-cyber">LinkedIn</a>
+      <a class="btn" href="https://github.com/Oswa-stack">See my code on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">All testing shown on this site was performed on systems I own or am explicitly authorized to test.</div>
+</footer>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filters button');
+  var items = document.querySelectorAll('.cat li');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      items.forEach(function (li) {
+        li.hidden = f !== 'all' && li.getAttribute('data-level') !== f;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
