@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Injection: Two Real Extractions, Two Database Engines | Oswa Fatima</title>
+<meta name="description" content="A write-up on SQL injection covering a PostgreSQL visible error-based extraction and an Oracle conditional-error blind extraction, both solved on PortSwigger Web Security Academy.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090a;--panel:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--text:#e8edeb;--muted:#98a5a0;--em:#10b981;--em2:#34d399;--dim:rgba(16,185,129,.12);
+--head:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 var(--body)}
+a{color:var(--em2)}
+.wrap{max-width:760px;margin:0 auto;padding:0 1.5rem}
+h1,h2{font-family:var(--head);letter-spacing:-.01em;margin:0}
+nav{border-bottom:1px solid var(--line);padding:1.1rem 0}
+nav .wrap{display:flex;justify-content:space-between}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem}
+nav a.back{color:var(--em2)}
+header.hero{padding:3.5rem 0 2rem}
+.eyebrow{font:500 .76rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--em2)}
+h1{font-size:clamp(1.9rem,4.5vw,2.5rem);margin-top:.7rem}
+.meta{color:var(--muted);font-size:.92rem;margin-top:.9rem;display:flex;gap:1rem;flex-wrap:wrap}
+.scope{margin:1.6rem 0 0;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.92rem;color:#c4cecb}
+.scope b{color:var(--em2)}
+article{padding:1rem 0 4rem}
+article h2{font-size:1.4rem;margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+article h3{font-family:var(--head);font-size:1.1rem;margin:1.8rem 0 .6rem}
+article p{color:#c4cecb;margin:0 0 1.1rem}
+article ol,article ul{color:#c4cecb;padding-left:1.3rem}
+article li{margin-bottom:.5rem}
+code{font-family:var(--mono);background:var(--dim);color:var(--em2);padding:.1rem .4rem;border-radius:4px;font-size:.88em}
+pre{background:#0c0f10;border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;overflow-x:auto;font:.86rem/1.6 var(--mono)}
+pre code{background:none;padding:0;color:#d8e3df}
+.result{border-left:2px solid var(--em);padding:.2rem 0 .2rem 1rem;margin:1rem 0;color:#d8e3df;font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.86rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="back" href="../index.html#projects">&larr; Back to portfolio</a><a href="https://github.com/Oswa-stack">GitHub</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Write-up &middot; Web application security</span>
+    <h1>SQL Injection: Two Real Extractions, Two Database Engines</h1>
+    <div class="meta"><span>Target: PortSwigger Web Security Academy</span><span>&middot;</span><span>PostgreSQL &amp; Oracle</span></div>
+    <div class="scope"><b>Scope note:</b> both extractions below were performed on PortSwigger Web Security Academy labs, built and provided specifically for authorized security testing practice, using my own lab instance.</div>
+  </div>
+</header>
+
+<article>
+<div class="wrap">
+
+<h2>1. The setup both labs share</h2>
+<p>Both labs use the same analytics pattern: the application sets a <code>TrackingId</code> cookie, and that value is inserted into a SQL query server-side. The query's result is never shown directly on the page, which makes both labs look identical to a blind injection at first glance. What separates them is whether the database's own error message leaks back to the browser — and that single difference changes the entire extraction strategy.</p>
+
+<h2>2. Extraction #1 &mdash; PostgreSQL, visible error-based</h2>
+<p>Here the application does show database errors in its response. The approach is to deliberately cause an error that carries stolen data inside its own message.</p>
+
+<h3>Confirming the injection</h3>
+<pre><code>TrackingId=u0k5eSNXFSM9iBb1'</code></pre>
+<p class="result">Result: HTTP 500. The quote closed the application's string early and broke the query.</p>
+<pre><code>TrackingId=u0k5eSNXFSM9iBb1'--</code></pre>
+<p class="result">Result: HTTP 200. The trailing comment (<code>--</code>) swallowed the rest of the original query, so the syntax closed cleanly again &mdash; proving the cookie value reaches raw SQL.</p>
+
+<h3>Turning an error into a data leak</h3>
+<p>PostgreSQL's <code>CAST(value AS int)</code> converts a value to a number. Converting text that isn't numeric fails, and PostgreSQL includes the offending value inside its own error message:</p>
+<pre><code>' AND 1=CAST((SELECT username FROM users LIMIT 1) AS int)--</code></pre>
+<p class="result">Result: <code>ERROR: invalid input syntax for type integer: "administrator"</code> &mdash; the username came back inside the error itself.</p>
+<p>The same technique against the password column recovered the administrator's password directly from the error message, with no character-by-character guessing needed.</p>
+<pre><code>' AND 1=CAST((SELECT password FROM users LIMIT 1) AS int)--</code></pre>
+
+<h3>A troubleshooting note worth keeping</h3>
+<p>Partway through, some requests returned a "stream failed to close correctly" error in Burp. That wasn't a SQL problem &mdash; it was an HTTP/2 connection issue. Switching the request's protocol to HTTP/1.1 in Burp's Repeater Inspector resolved it. Telling apart an application error from a transport error saved a lot of wasted retrying.</p>
+
+<h2>3. Extraction #2 &mdash; Oracle, conditional-error blind</h2>
+<p>This lab's application never shows a database error, so the error/no-error outcome itself has to become a yes/no signal, and the password has to be inferred one character at a time.</p>
+
+<h3>Building the TRUE/FALSE detector</h3>
+<p>Oracle's <code>CASE WHEN</code> runs one expression if a condition is true and a different one if it's false. Pairing that with a deliberate divide-by-zero error (<code>TO_CHAR(1/0)</code>) turns any condition into an observable signal:</p>
+<pre><code>' AND (SELECT CASE WHEN 1=1 THEN TO_CHAR(1/0) ELSE NULL END FROM dual) IS NULL--</code></pre>
+<p class="result">Result: HTTP 500 (true condition evaluates the error). The matching <code>1=0</code> version returned HTTP 200 (false condition skips it) &mdash; confirming: <b>error = true, no error = false.</b></p>
+
+<h3>Measuring the password, then reading it</h3>
+<pre><code>' AND (SELECT CASE WHEN
+  LENGTH((SELECT password FROM users WHERE username='administrator'))=20
+  THEN TO_CHAR(1/0) ELSE NULL END FROM dual) IS NULL--</code></pre>
+<p class="result">Result: HTTP 500 at 20, confirming the password's length.</p>
+<pre><code>' AND (SELECT CASE WHEN
+  SUBSTR((SELECT password FROM users WHERE username='administrator'),1,1)='a'
+  THEN TO_CHAR(1/0) ELSE NULL END FROM dual) IS NULL--</code></pre>
+<p>Testing this one character position at a time across 20 positions is exactly the kind of repetitive work automation handles better than a human. Burp Intruder tested every candidate character at every position, and filtering the results down to HTTP 500 responses only (via the view filter, unchecking everything except <code>5xx</code>) left just the 20 correct guesses, one per position, ready to be read off and reassembled in order.</p>
+
+<h2>4. Why the same underlying idea produces two different techniques</h2>
+<table>
+<tr><th>Signal available</th><th>Technique</th><th>How much comes back per request</th></tr>
+<tr><td>Database error is shown to the user</td><td>Visible error-based</td><td>Can be the entire value in one request</td></tr>
+<tr><td>No error is shown, only a true/false behavior</td><td>Conditional-error blind</td><td>One bit of information (true/false) per request</td></tr>
+</table>
+<p>Both rely on the same core mechanism &mdash; making the database do something different depending on a condition &mdash; but how much the application actually reveals decides whether the answer appears in a single request or has to be rebuilt one character at a time across dozens of them.</p>
+
+<h2>5. The fix</h2>
+<p>Neither technique would work against a parameterized query. The cookie value would be bound as literal data rather than parsed as part of the SQL statement, so there would be no string to break out of and no condition to inject in the first place. Equally important on the PostgreSQL side: detailed database errors should never reach the end user. Logging the real error server-side while showing the visitor a generic message removes that leak entirely, independent of whether the query itself is fixed.</p>
+
+<h2>6. What I'd test next</h2>
+<p>Both labs used a single confirmed column (<code>password</code>). The next step in my own notes is stacked queries &mdash; a different category entirely, since instead of reading more through the existing query, a semicolon-separated second statement lets an attacker run something the original query never intended, gated not by the database engine but by whether the application's driver permits multiple statements per request.</p>
+
+</div>
+</article>
+
+<footer><div class="wrap">Tested only against PortSwigger Web Security Academy labs, built for authorized security testing practice.</div></footer>
+</body>
+</html>
